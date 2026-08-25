@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brough Law Firm, PLLC — North Carolina Local Government Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2A25;
+    --forest:#2E4239;
+    --forest-deep:#22332C;
+    --sage:#B3B37E;
+    --sage-deep:#7D7D4A;
+    --parchment:#F5F3EC;
+    --stone:#6B6B63;
+    --navy:#2C3E5A;
+    --white:#FFFFFF;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{transition:none !important;animation:none !important;}
+  }
+  body{font-family:var(--sans);color:var(--ink);background:var(--white);font-size:18px;line-height:1.6;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--sage-deep);outline-offset:2px;}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:100;}
+  .skip-link:focus{left:0;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px;}
+
+  /* ── Utility bar ─────────────────────────── */
+  .utility{background:var(--forest-deep);color:#E9E7DC;font-size:.85rem;}
+  .utility .wrap{display:flex;justify-content:flex-end;align-items:stretch;padding:0 0 0 40px;}
+  .utility a{display:flex;align-items:center;gap:.45rem;padding:.65rem 1.4rem;text-decoration:none;letter-spacing:.02em;border-left:1px solid rgba(255,255,255,.12);}
+  .utility a:hover{background:rgba(255,255,255,.07);}
+  .utility .pay{background:var(--sage);color:var(--ink);font-weight:600;border-left:none;}
+  .utility .pay:hover{background:#c2c290;}
+  .utility svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
+
+  /* ── Header / nav ────────────────────────── */
+  header.site{background:var(--white);border-bottom:1px solid #E5E2D8;position:relative;z-index:20;}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px;}
+  .logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+  .logo .mark{width:58px;height:58px;flex:none;}
+  .logo .word{font-family:var(--serif);line-height:1.02;color:var(--navy);}
+  .logo .word .the{font-size:.72rem;letter-spacing:.34em;font-weight:600;display:block;color:var(--ink);}
+  .logo .word .brough{font-size:1.65rem;font-weight:700;letter-spacing:.04em;display:block;}
+  .logo .word .firm{font-size:.78rem;letter-spacing:.26em;font-weight:400;display:block;color:var(--ink);}
+  nav.primary ul{list-style:none;display:flex;gap:2.1rem;}
+  nav.primary > ul > li{position:relative;}
+  nav.primary a{font-family:var(--serif);font-size:1.06rem;text-decoration:none;color:var(--ink);padding:.4rem 0;display:inline-block;}
+  nav.primary > ul > li > a:hover{color:var(--sage-deep);box-shadow:0 2px 0 var(--sage);}
+  nav.primary .sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--white);border:1px solid #E5E2D8;border-top:3px solid var(--sage);min-width:250px;padding:.5rem 0;display:none;flex-direction:column;gap:0;box-shadow:0 14px 34px rgba(28,42,37,.14);}
+  nav.primary li:hover .sub,nav.primary li:focus-within .sub{display:flex;}
+  nav.primary .sub a{font-family:var(--sans);font-size:.95rem;padding:.5rem 1.25rem;width:100%;}
+  nav.primary .sub a:hover{background:var(--parchment);color:var(--sage-deep);}
+  .caret{font-size:.6em;color:var(--sage-deep);}
+
+  /* ── Hero ────────────────────────────────── */
+  .hero{position:relative;background:var(--parchment);overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,560px) 1fr;min-height:560px;max-width:1240px;margin:0 auto;padding:0 40px;}
+  .hero-copy{padding:84px 40px 84px 0;align-self:center;}
+  .hero-copy h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.08;letter-spacing:-.01em;}
+  .hero-copy .rule{width:84px;height:4px;background:var(--sage);margin:1.6rem 0 1.5rem;}
+  .hero-copy p{max-width:32em;color:#3A463F;font-size:1.06rem;}
+  .cta-row{display:flex;gap:1rem;margin-top:2.1rem;flex-wrap:wrap;}
+  .btn{font-family:var(--sans);font-weight:600;font-size:.98rem;text-decoration:none;padding:.85rem 1.7rem;display:inline-block;}
+  .btn-solid{background:var(--sage-deep);color:#fff;}
+  .btn-solid:hover{background:#6a6a3e;}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{background:var(--ink);color:#fff;}
+  .hero-img{position:absolute;top:0;right:0;bottom:0;width:52%;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);}
+  .hero-img img{width:100%;height:100%;object-fit:cover;}
+
+  /* ── Stat band ───────────────────────────── */
+  .stats{background:var(--forest-deep);color:#F1EFE6;}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:52px;padding-bottom:52px;}
+  .stat{display:flex;gap:18px;padding:0 28px;border-left:1px solid rgba(255,255,255,.16);}
+  .stat:first-child{border-left:none;padding-left:0;}
+  .stat svg{width:46px;height:46px;stroke:var(--sage);fill:none;stroke-width:1.4;flex:none;margin-top:4px;}
+  .stat h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.15;margin-bottom:.35rem;}
+  .stat p{font-size:.9rem;line-height:1.45;color:#CFCDBE;}
+
+  /* ── Section scaffolding ─────────────────── */
+  section{padding:88px 0;}
+  .kicker-rule{width:56px;height:3px;background:var(--sage);margin-top:1.2rem;}
+  h2.sect{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.1;}
+  .sect-sub{color:var(--stone);margin-top:.6rem;font-size:1.05rem;}
+
+  /* ── What we do ──────────────────────────── */
+  .practices{display:grid;grid-template-columns:repeat(4,1fr);gap:44px;margin-top:56px;}
+  .practice h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin-bottom:.7rem;}
+  .practice p{font-size:.95rem;color:#42504A;line-height:1.55;}
+  .practice a{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;color:var(--sage-deep);font-weight:600;font-size:.92rem;text-decoration:none;letter-spacing:.02em;}
+  .practice a:hover{gap:.7rem;text-decoration:underline;}
+  .practice a{transition:gap .18s ease;}
+
+  /* ── Insights ────────────────────────────── */
+  .insights{background:var(--parchment);}
+  .insights-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;}
+  .view-all{color:var(--sage-deep);font-weight:600;text-decoration:none;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;}
+  .view-all:hover{text-decoration:underline;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;}
+  .card{background:var(--white);border:1px solid #E5E2D8;border-top:4px solid var(--sage);padding:34px 30px 30px;display:flex;flex-direction:column;transition:box-shadow .18s ease, transform .18s ease;}
+  .card:hover{box-shadow:0 16px 36px rgba(28,42,37,.12);transform:translateY(-3px);}
+  .card .tag{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:700;}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.28;margin:.8rem 0;}
+  .card h3 a{text-decoration:none;}
+  .card h3 a:hover{color:var(--sage-deep);}
+  .card p{font-size:.94rem;color:#42504A;flex:1;}
+  .card time{font-size:.82rem;color:var(--stone);margin-top:1.4rem;display:block;}
+
+  /* ── Attorneys ───────────────────────────── */
+  .attorneys .cards-people{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:52px;}
+  .person{text-align:center;text-decoration:none;}
+  .person .avatar{aspect-ratio:1/1.08;background:linear-gradient(160deg,var(--forest) 0%,var(--forest-deep) 100%);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+  .person .avatar span{font-family:var(--serif);font-size:2.1rem;color:var(--sage);letter-spacing:.05em;}
+  .person h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;}
+  .person p{font-size:.84rem;color:var(--stone);margin-top:.2rem;}
+  .person:hover h3{color:var(--sage-deep);}
+  .attorneys-foot{margin-top:44px;text-align:center;}
+
+  /* ── Training band ───────────────────────── */
+  .training{background:var(--forest);color:#F1EFE6;}
+  .training .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center;}
+  .training h2{color:#fff;}
+  .training p{color:#D8D6C8;margin-top:1.2rem;max-width:36em;}
+  .training .btn-ghost{border-color:var(--sage);color:var(--sage);}
+  .training .btn-ghost:hover{background:var(--sage);color:var(--ink);}
+  .training ul{list-style:none;margin-top:.6rem;}
+  .training ul li{padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.98rem;color:#E4E2D4;display:flex;gap:.8rem;align-items:baseline;}
+  .training ul li::before{content:"—";color:var(--sage);}
+
+  /* ── Offices ─────────────────────────────── */
+  .offices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px;}
+  .office{border:1px solid #E5E2D8;padding:34px 30px;background:var(--white);}
+  .office h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;}
+  .office .role{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:700;margin-top:.25rem;}
+  .office address{font-style:normal;margin-top:1.1rem;color:#42504A;font-size:.95rem;line-height:1.6;}
+  .office a{color:var(--sage-deep);font-weight:600;text-decoration:none;}
+  .office a:hover{text-decoration:underline;}
+
+  /* ── Footer ──────────────────────────────── */
+  footer{background:var(--ink);color:#BFC6C1;font-size:.92rem;}
+  footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding:72px 0 56px;}
+  footer .word{color:#fff;}
+  footer .word .the,footer .word .firm{color:#BFC6C1;}
+  footer h4{font-family:var(--sans);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:1.1rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:.55rem;}
+  footer a{text-decoration:none;}
+  footer a:hover{color:#fff;text-decoration:underline;}
+  footer .tagline{margin-top:1.3rem;max-width:26em;line-height:1.6;}
+  footer .legal{border-top:1px solid rgba(255,255,255,.12);padding:1.6rem 0;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.82rem;color:#8FA098;}
+  footer .legal ul{display:flex;gap:1.6rem;}
+  footer .legal ul li{margin:0;}
+
+  /* ── Responsive ──────────────────────────── */
+  @media (max-width:1080px){
+    .stats .wrap{grid-template-columns:repeat(2,1fr);gap:36px 0;}
+    .stat:nth-child(3){border-left:none;padding-left:0;}
+    .practices{grid-template-columns:repeat(2,1fr);}
+    .attorneys .cards-people{grid-template-columns:repeat(3,1fr);}
+    footer .top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:880px){
+    .hero-img{position:relative;width:100%;clip-path:none;height:320px;order:-1;}
+    .hero-grid{grid-template-columns:1fr;padding:0;}
+    .hero-copy{padding:56px 40px;}
+    nav.primary{display:none;}
+    .training .wrap{grid-template-columns:1fr;}
+    .cards,.offices-grid{grid-template-columns:1fr;}
+    .attorneys .cards-people{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="utility">
+  <div class="wrap">
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Search</a>
+    <a href="#">Careers</a>
+    <a class="pay" href="#">Make a Payment</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="The Brough Law Firm home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" fill="#2C3E5A"/>
+        <g stroke="#FFFFFF" stroke-width="3" fill="none">
+          <path d="M8 6 V38 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0" transform="translate(0,-2)"/>
+          <path d="M14 6 V38 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0" transform="translate(0,-2)"/>
+          <path d="M20 6 V38 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" transform="translate(0,-2)"/>
+          <path d="M26 6 V38 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" transform="translate(0,-2)"/>
+        </g>
+      </svg>
+      <span class="word">
+        <span class="the">THE</span>
+        <span class="brough">BROUGH</span>
+        <span class="firm">LAW FIRM, PLLC</span>
+      </span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="#">Our Firm</a></li>
+        <li>
+          <a href="#" aria-haspopup="true">What We Do <span class="caret">▾</span></a>
+          <div class="sub">
+            <a href="#">Zoning, Planning &amp; Land Use</a>
+            <a href="#">Local Government</a>
+            <a href="#">Litigation &amp; Appeals</a>
+            <a href="#">Eminent Domain</a>
+            <a href="#">Board Governance &amp; Public Records</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" aria-haspopup="true">Attorneys <span class="caret">▾</span></a>
+          <div class="sub">
+            <a href="#">Ashley Anderson</a>
+            <a href="#">Alan A. Andrews</a>
+            <a href="#">Albert M. Benshoff</a>
+            <a href="#">Michael Bowen</a>
+            <a href="#">Brady N. Herman</a>
+            <a href="#">G. Nicholas Herman</a>
+            <a href="#">Kevin R. Hornik</a>
+            <a href="#">Robert E. Hornik, Jr.</a>
+            <a href="#">Lydia E. Lavelle</a>
+            <a href="#">T.C. Morphis, Jr.</a>
+            <a href="#">Jenna Yovanovich</a>
+            <a href="#" style="font-weight:700;color:var(--sage-deep);">View all attorneys →</a>
+          </div>
+        </li>
+        <li><a href="#">Training</a></li>
+        <li><a href="#">Insights</a></li>
+        <li><a href="#">Quick Links</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="hero-img">
+      <img src="assets/civic-town-hall.webp" alt="A brick North Carolina city hall with a white clock tower on a sunny day.">
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>North Carolina local&nbsp;government law, practiced with perspective.</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p>For more than three decades, The Brough Law Firm has helped North Carolina's local governments plan, decide, and lead with confidence—grounded in law, informed by experience.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#">Explore our practice</a>
+          <a class="btn btn-ghost" href="#">Contact the firm</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" role="region" aria-label="Firm at a glance">
+    <div class="wrap">
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="2"/><path d="M6 18h36M15 4v9M33 4v9M13 25h6M21 25h6M29 25h6M13 33h6M21 33h6"/></svg>
+        <div><h3>Since 1988</h3><p>Serving North Carolina's communities for more than three decades.</p></div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42h32M10 20h28M12 20v22M20 20v22M28 20v22M36 20v22M8 20L24 8l16 12"/><circle cx="24" cy="15" r="2"/></svg>
+        <div><h3>28 municipalities + 1 county</h3><p>Trusted counsel to cities, towns, and county government.</p></div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v10c0 10-6.5 18-15 22C15.5 39 9 31 9 21V11z"/></svg>
+        <div><h3>200+ appellate cases</h3><p>Extensive appellate experience in land use and local government.</p></div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s-14-13.5-14-23a14 14 0 0 1 28 0c0 9.5-14 23-14 23z"/><circle cx="24" cy="19" r="5"/></svg>
+        <div><h3>3 offices</h3><p>Chapel Hill, Concord, and Greensboro.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="wwd">
+    <div class="wrap">
+      <h2 class="sect" id="wwd">What We Do</h2>
+      <p class="sect-sub">Focused legal counsel for every stage of local government.</p>
+      <div class="kicker-rule" aria-hidden="true"></div>
+      <div class="practices">
+        <div class="practice">
+          <h3>Zoning &amp; Land Use</h3>
+          <p>Comprehensive representation for zoning, annexation, development regulations, and land use disputes.</p>
+          <a href="#">Learn more <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="practice">
+          <h3>Planning</h3>
+          <p>Counsel for comprehensive planning, subdivision regulation, and growth management.</p>
+          <a href="#">Learn more <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="practice">
+          <h3>Local Government</h3>
+          <p>Guidance on governance, open meeting law, public records, ethics, and intergovernmental matters.</p>
+          <a href="#">Learn more <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="practice">
+          <h3>Litigation &amp; Appeals</h3>
+          <p>Skilled advocacy in land use, constitutional, and administrative litigation before trial and appellate courts.</p>
+          <a href="#">Learn more <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="insights" aria-labelledby="insights-h">
+    <div class="wrap">
+      <div class="insights-head">
+        <div>
+          <h2 class="sect" id="insights-h">Insights</h2>
+          <p class="sect-sub">Developments in North Carolina land use and local government law.</p>
+          <div class="kicker-rule" aria-hidden="true"></div>
+        </div>
+        <a class="view-all" href="#">View all insights →</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Land Use</span>
+          <h3><a href="#">When Is a Conditional Zoning District a Legislative Act?</a></h3>
+          <p>What recent appellate decisions mean for how boards adopt, amend, and defend conditional zoning districts.</p>
+          <time datetime="2026-05-07">May 7, 2026</time>
+        </article>
+        <article class="card">
+          <span class="tag">Local Government</span>
+          <h3><a href="#">Public Records in the Cloud: Practical Guidance for Local Governments</a></h3>
+          <p>Retention, custody, and disclosure obligations when town records live in third-party platforms.</p>
+          <time datetime="2026-04-18">April 18, 2026</time>
+        </article>
+        <article class="card">
+          <span class="tag">Annexation</span>
+          <h3><a href="#">ETJ Agreements: Key Terms That Protect Your Interests</a></h3>
+          <p>Drafting extraterritorial jurisdiction agreements that hold up—boundaries, services, and sunset provisions.</p>
+          <time datetime="2026-03-26">March 26, 2026</time>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="attorneys" aria-labelledby="attys-h">
+    <div class="wrap">
+      <h2 class="sect" id="attys-h">Our Attorneys</h2>
+      <p class="sect-sub">Eleven attorneys with deep experience in North Carolina local government law.</p>
+      <div class="kicker-rule" aria-hidden="true"></div>
+      <div class="cards-people">
+        <a class="person" href="#">
+          <div class="avatar" aria-hidden="true"><span>GH</span></div>
+          <h3>G. Nicholas Herman</h3><p>Litigation &amp; Appeals</p>
+        </a>
+        <a class="person" href="#">
+          <div class="avatar" aria-hidden="true"><span>RH</span></div>
+          <h3>Robert E. Hornik, Jr.</h3><p>Zoning &amp; Land Use</p>
+        </a>
+        <a class="person" href="#">
+          <div class="avatar" aria-hidden="true"><span>LL</span></div>
+          <h3>Lydia E. Lavelle</h3><p>Local Government</p>
+        </a>
+        <a class="person" href="#">
+          <div class="avatar" aria-hidden="true"><span>TM</span></div>
+          <h3>T.C. Morphis, Jr.</h3><p>Local Government</p>
+        </a>
+        <a class="person" href="#">
+          <div class="avatar" aria-hidden="true"><span>JY</span></div>
+          <h3>Jenna Yovanovich</h3><p>Planning &amp; Land Use</p>
+        </a>
+      </div>
+      <div class="attorneys-foot">
+        <a class="btn btn-ghost" href="#">Meet the firm</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="training" aria-labelledby="training-h">
+    <div class="wrap">
+      <div>
+        <h2 class="sect" id="training-h">Training for Boards &amp; Commissions</h2>
+        <p>Well-trained boards make better decisions—and better records. We deliver practical, plain-language training for elected officials, planning boards, and boards of adjustment across North Carolina.</p>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="#">About our training</a>
+        </div>
+      </div>
+      <div>
+        <ul>
+          <li>Quasi-judicial hearings and evidentiary standards</li>
+          <li>Open meetings and public records compliance</li>
+          <li>Conflicts of interest and ethics</li>
+          <li>Roles of staff, boards, and governing bodies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="offices-h">
+    <div class="wrap">
+      <h2 class="sect" id="offices-h">Our Offices</h2>
+      <p class="sect-sub">Three offices, one statewide practice.</p>
+      <div class="kicker-rule" aria-hidden="true"></div>
+      <div class="offices-grid">
+        <div class="office">
+          <h3>Chapel Hill</h3>
+          <p class="role">Main Office</p>
+          <address>
+            1526 E. Franklin Street, Suite 200<br>
+            Chapel Hill, NC 27514<br><br>
+            <a href="tel:+19199293905">(919) 929-3905</a><br>
+            Fax (919) 942-5742
+          </address>
+        </div>
+        <div class="office">
+          <h3>Concord</h3>
+          <p class="role">Regional Office</p>
+          <address>
+            Serving Cabarrus County and<br>
+            the greater Charlotte region.<br><br>
+            <a href="tel:+19199293905">(919) 929-3905</a>
+          </address>
+        </div>
+        <div class="office">
+          <h3>Greensboro</h3>
+          <p class="role">Regional Office</p>
+          <address>
+            Serving the Triad and<br>
+            central North Carolina.<br><br>
+            <a href="tel:+19199293905">(919) 929-3905</a>
+          </address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="#" aria-label="The Brough Law Firm home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" style="width:52px;height:52px;">
+            <rect width="64" height="64" fill="#3A4D6B"/>
+            <g stroke="#FFFFFF" stroke-width="3" fill="none">
+              <path d="M8 6 V38 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0" transform="translate(0,-2)"/>
+              <path d="M14 6 V38 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0" transform="translate(0,-2)"/>
+              <path d="M20 6 V38 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" transform="translate(0,-2)"/>
+              <path d="M26 6 V38 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" transform="translate(0,-2)"/>
+            </g>
+          </svg>
+          <span class="word">
+            <span class="the">THE</span>
+            <span class="brough">BROUGH</span>
+            <span class="firm">LAW FIRM, PLLC</span>
+          </span>
+        </a>
+        <p class="tagline">Counsel to North Carolina's cities, towns, and counties since 1988.</p>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul>
+          <li><a href="#">Zoning &amp; Land Use</a></li>
+          <li><a href="#">Planning</a></li>
+          <li><a href="#">Local Government</a></li>
+          <li><a href="#">Litigation &amp; Appeals</a></li>
+          <li><a href="#">Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Firm</h4>
+        <ul>
+          <li><a href="#">Our Firm</a></li>
+          <li><a href="#">Attorneys</a></li>
+          <li><a href="#">Insights</a></li>
+          <li><a href="#">Experience</a></li>
+          <li><a href="#">Quick Links</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+19199293905">(919) 929-3905</a></li>
+          <li><a href="#">Contact the firm</a></li>
+          <li><a href="#">Make a Payment</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 The Brough Law Firm, PLLC. Attorney advertising. This website is for general information only and does not create an attorney-client relationship.</p>
+      <ul>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
